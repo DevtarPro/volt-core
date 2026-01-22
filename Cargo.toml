@@ -1,0 +1,19 @@
+[workspace]
+members = ["volt-core", "benchmarks", "crates/volt-core-node"]
+resolver = "2"
+# Mobile target support for React Native
+default-members = ["volt-core"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2021"
+authors = ["volt-core"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/volt-core/volt-core"
+
+[profile.release]
+opt-level = 'z'
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

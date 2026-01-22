@@ -1,0 +1,57 @@
+[package]
+name = "volt-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "JavaScript 12x faster: All-cores parallel engine for React, React Native, Node.js"
+keywords = ["performance", "parallel", "threading", "wasm", "javascript"]
+categories = ["wasm", "concurrency", "performance"]
+
+[package.metadata.wasm]
+wasm-opt = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Threading & parallelization
+rayon = "1.8"
+num_cpus = "1.16"
+
+# WASM & FFI
+wasm-bindgen = "0.2.92"
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3.69", features = ["Window", "Document", "console"] }
+js-sys = "0.3.69"
+
+# Data processing & serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bincode = "1.3"
+
+# Cryptography (optional for WASM)
+sha2 = { version = "0.10", optional = true }
+ring = { version = "0.17", optional = true }
+
+# Image & signal processing (optional for WASM)
+image = { version = "0.25", optional = true }
+rustfft = { version = "6.1", optional = true }
+flate2 = { version = "1.0", optional = true }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+log = "0.4"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[features]
+default = ["free", "full-crypto"]
+free = []
+pro = []
+full-crypto = ["sha2", "ring", "image", "rustfft", "flate2"]

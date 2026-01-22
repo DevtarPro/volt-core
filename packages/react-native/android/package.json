@@ -1,0 +1,27 @@
+{
+  "name": "@volt-core/react-native",
+  "version": "0.1.0",
+  "description": "Volt-core React Native native module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "react-native": {
+    "android": {
+      "modules": ["VoltCoreNativeModule"]
+    },
+    "ios": {
+      "modules": ["VoltCoreNative"]
+    }
+  },
+  "codegenConfig": {
+    "libraries": [
+      {
+        "name": "VoltCoreNativeModule",
+        "type": "modules",
+        "jsSrcsDir": "./",
+        "android": {
+          "javaPackageName": "com.voltcore.react"
+        }
+      }
+    ]
+  }
+}

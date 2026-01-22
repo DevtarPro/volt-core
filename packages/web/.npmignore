@@ -1,0 +1,9 @@
+node_modules/
+.git/
+.gitignore
+tests/
+demo/
+benchmarks/
+.git/hooks
+*.md
+!README.md

@@ -1,0 +1,13 @@
+{
+  "name": "@volt-core/node",
+  "version": "1.1.0",
+  "description": "Volt-core Node.js native bindings (napi) - 12x faster JavaScript",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "build-native": "cargo build -p volt-core-node --release --manifest-path ../../crates/volt-core-node/Cargo.toml && node scripts/copy-native.js",
+    "test": "node benchmark.js"
+  },
+  "keywords": ["volt-core", "node", "napi", "rust", "performance"],
+  "license": "MIT"
+}

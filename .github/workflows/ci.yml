@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  rust-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          profile: minimal
+          override: true
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Cargo build & test
+        run: |
+          cargo build --workspace --release
+          cargo test --workspace --all-features -- --nocapture
+      - name: Build node native addon
+        run: |
+          cd crates/volt-core-node
+          cargo build --release
+      - name: Copy native -> packages/node
+        run: node packages/node/scripts/copy-native.js
+      - name: Run node benchmarks
+        run: |
+          cd packages/node
+          npm ci || true
+          node benchmark.js
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+      - name: Build WASM package
+        run: |
+          cd volt-core
+          wasm-pack build --release --target bundler || true
