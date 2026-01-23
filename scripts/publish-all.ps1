@@ -10,7 +10,7 @@ SECURITY: The token is written temporarily to your user .npmrc and deleted at th
 #>
 
 # Prompt for token (user types/pastes it; keep it private)
-$token = Read-Host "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"
+$token = Read-Host "Enter NPM Automation token"
 if ([string]::IsNullOrWhiteSpace($token)) {
     Write-Host "No token provided; aborting." -ForegroundColor Red
     exit 2
