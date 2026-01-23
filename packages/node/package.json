@@ -1,6 +1,6 @@
 {
-  "name": "@volt-core/node",
-  "version": "1.1.0",
+  "name": "volt-core-node",
+  "version": "1.1.1",
   "description": "Volt-core Node.js native bindings (napi) - 12x faster JavaScript",
   "main": "index.js",
   "types": "index.d.ts",

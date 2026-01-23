@@ -9,7 +9,7 @@ description = "JavaScript 12x faster: All-cores parallel engine for React, React
 keywords = ["performance", "parallel", "threading", "wasm", "javascript"]
 categories = ["wasm", "concurrency", "performance"]
 
-[package.metadata.wasm]
+[package.metadata.wasm-pack.profile.release]
 wasm-opt = false
 
 [lib]

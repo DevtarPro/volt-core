@@ -1,6 +1,6 @@
 {
-  "name": "@volt-core/react-native",
-  "version": "1.1.0",
+  "name": "volt-core-react-native",
+  "version": "1.1.1",
   "description": "Volt-core React Native bindings - 12x parallel performance for mobile computation with custom functions and face recognition",
   "type": "module",
   "main": "./index.js",
@@ -43,7 +43,9 @@
     "react-native": "^0.73.0"
   },
   "devDependencies": {
-    "typescript": "^5.3.0"
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0",
+    "@types/react-native": "^0.73.0"
   },
   "repository": {
     "type": "git",
